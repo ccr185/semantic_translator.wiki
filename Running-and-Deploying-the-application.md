@@ -4,7 +4,7 @@ There is no particular requirement beyond having a working installation of docke
 
 Under linux it suffices to run:
 
-```sh
+```bash
 $ docker pull ccorre20/semantic_translator
 $ docker run -it -p 5000:5000 ccorre20/semantic_translator
 ```
