@@ -1,3 +1,3 @@
 To be able to reason about your models through the backed, it is necessary to have a definition of their semantics. Concretely, the semantics specifies the logical "meaning" of your model, and, in particular, what interests us for this application is that this meaning be executable.
 
-The back-end utilizes several finite-domain constraint solvers to analyze the models and extract information. In the [[[Writing Queries]] the exact mechanism for querying your model will be detailed.
+The back-end utilizes several finite-domain constraint solvers to analyze the models and extract information. The exact mechanism for querying your model will be detailed in the [[Writing Queries]] section of this wiki. 
