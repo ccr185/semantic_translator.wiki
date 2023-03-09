@@ -8,3 +8,5 @@ Under linux it suffices to run:
 $ docker pull ccorre20/semantic_translator
 $ docker run -it -p 5000:5000 ccorre20/semantic_translator
 ```
+
+The second command allows you to run your application interactively in the terminal. You may kill it by pressing ^C in the interactive session. You can also view debug information and any issues directly in this terminal.
