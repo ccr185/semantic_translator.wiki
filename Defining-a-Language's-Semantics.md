@@ -9,4 +9,36 @@ Once such a formalization of the language has been constructed, it is possible t
 
 ## An example case - RECOCOS
 
-We will examine the construction of the logical semantics of a complex language 
+We will examine the construction of the logical semantics of a complex language, namely the RECOCOS language that is an evolution of the KAOS variant presented in "[Using constraint programming to manage configurations in self-adaptive systems](https://hal.science/docs/00/74/77/23/PDF/CO_COMSI-2012-04-0066.R1_Sawyer-Full-Text.pdf)" by Sawyer et al.
+
+Here is the model reconstructed in VariaMos:
+![RECOCOSScreen](https://user-images.githubusercontent.com/91380506/228968696-3b939433-a123-413d-ba4c-b3963aedf0d0.png)
+
+Here is an abbreviated version of the abstract syntax including the primary elements that interest us:
+```jsonc
+{
+  "elements": {
+    "Goal": { "properties": [...,{ "name": "Selected", ... }] },
+    "Claim": { "properties": [...,{ "name": "Selected", ... }] },
+    "SoftGoal": {...},
+    "Cardinality": {"properties": [{"name": "From",...},{"name": "To",...}]},
+    "SoftInfluence": { "properties": [...,{ "name": "Selected", ... }] },
+    "ContextVariable": {"properties": [{"name": "SetValue",...},{"name": "PossibleValues",...}]},
+    "Operationalization": { "properties": [...,{ "name": "Selected", ... }] },
+  },
+  "restrictions": {},
+  "relationships": {
+    "SubGoal": {..., "source": "Goal", "target": ["Goal"],},
+    "SoftGoal_SoftGoal": {...},
+    "Claim_SoftGoal": {...},
+    "Cardinality_Goal": {...},
+    "SoftInfluence_SoftGoal": {...,
+      "properties": [{..., "name": "SatisfactionLevel","possibleValues": "--,-,=,+,++"}]},
+    "ContextVariable_SoftInfluence": { ..., "properties": [{"name": "Value",...}] },
+    "Operationalization_Claim_Goal": {..., "properties": [{"name": "Value", "possibleValues": " ,--,-,=,+,++" }]}
+  }
+}
+```
+
+On the basis of this abstract syntax we can begin to construct the representation of our model in CLIF. Our 
+
