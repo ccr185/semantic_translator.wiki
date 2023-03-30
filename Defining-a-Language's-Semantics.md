@@ -40,5 +40,9 @@ Here is an abbreviated version of the abstract syntax including the primary elem
 }
 ```
 
-On the basis of this abstract syntax we can begin to construct the representation of our model in CLIF. Our 
+On the basis of this abstract syntax we can begin to construct the representation of our model in CLIF. Our goal is to provide a representation in logic for each semantically significant element of the model.
+
+## Building the semantics specification JSON
+
+The JSON we must construct is composed of a series of attributes 
 
