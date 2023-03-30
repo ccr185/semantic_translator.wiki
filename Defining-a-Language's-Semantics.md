@@ -87,3 +87,19 @@ Here then, we present the translations of three element types, **Goals** (Green 
 },
 ```
 
+### "attributeTypes" and "attributeTranslationRules"
+These two attributes work in a very similar way as the two above for the elements themselves. However, they are designed to provide translations for the properties associated to elements. They exist as a separate translation rule-set since not every language will necessarily need to use the properties for translation. The ``attributeTypes`` attribute defines the element types (i.e., as before, the types declared in the abstract syntax) for which the properties should be translated. For now we assume a homogeneous treatment of all the attributes with the same name, if they were to occur in multiple elements of different types (though this might change to better reflect other types of models).
+
+The `attributeTranslationRules` attribute defines, just like the `elementTranslationRules` attribute above, how to transform a given attribute into a CLIF formula. In this case, since RECOCOS needs some specific values for the context for it to be able to search for an optimal configuration, we have a property that defines the current value of the context variable (whose possible values come from the enumeration that is translated in the subsection above) named `SetValue`. It acts just like the `constraint` defined above, with the sole difference of being able to refer to the element's **id** through the `parent` attribute that provides a placeholder name for it. The `param` attribute defines which _field_ in the property will provide the concrete value that the `template` placeholder will replace.
+
+```json
+"attributeTypes": ["ContextVariable"],
+"attributeTranslationRules": {
+  "SetValue": {
+    "parent": "C",
+    "param": "value",
+    "template": "V",
+    "constraint": "(= UUID_C V)"
+  }
+},
+```
