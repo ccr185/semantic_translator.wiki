@@ -44,5 +44,46 @@ On the basis of this abstract syntax we can begin to construct the representatio
 
 ## Building the semantics specification JSON
 
-The JSON we must construct is composed of a series of attributes 
+The JSON we must construct is composed of a series of attributes that define how the translations are to be carried out. We will analyze step by step how to write the translation rules for this language by going over the complete example of the RECOCOS language.
+
+**Keep in mind that every attribute we'll examine will be part of a larger object which forms the complete semantics specification. So to use the example provided below, you would need to combine all of these subsections.**
+
+### "elementTypes" and "elementTranslationRules"
+The simplest translation that can be done is to directly represent a model element as a formula. This formula can only draw upon the information of the element, though it can also make use of the properties to, e.g., generate the symbols for an enumeration, in which case we can specify this aswell. Simply put, all we're doing is defining which element types (i.e. the types declared in the abstract syntax) are going to be translated only on their own basis. We define these types in the _"element\_types"_ attribute which is a list of these types.
+
+For each of the types in that list, we define a set of (object) attributes that specify how to construct the CLIF formulas from the information in the model. We have one attribute named `param` that defines the placeholder for the element's _ID_ in the actual formula.
+With this placeholder, we can then write the `constraint` attribute, which specifies the actual CLIF formula providing the semantics.
+In general, when it comes to the elements themselves, we use their translation as a way to use their IDs as finite domain variables for the solver (since this is what interests us after all). We therefore translate them as unary predicates that serve as type constraints on these variables. In the specific case of enumerations, the type constraint predicate is actually binary, since we need to define the allowed symbols for the enumeration. With this in mind, we can take these value from one of the properties defined on the element. In this case, there is an attribute named `enumMapping` that takes its values from the `PossibleValues` property (searched by name, so make sure your properties have unique names for a given element type),  and then provide a placeholder which will be used in the `constraint` to define the list of symbols in the enumeration. We do expect the property to be declared (**FOR NOW**) as having a `String` type and having a set of values in a single string connected by commas with no spaces. For now the predicates we can handle for the types are:
+
+* `(bool <someID>)` Boolean variable.
+* `(enum (<set of symbols>) <someID>) Enumeration Variable.
+* `(int <someID>)` Integer Variable.
+
+Here then, we present the translations of three element types, **Goals** (Green parallelograms on the left) and **Operationalizations** (hexagons), which correspond to boolean variables in the semantics, and **Context Variables** (blue squares) which correspond to enumerations.
+ 
+```json
+"elementTypes": [
+  "ContextVariable",
+  "Goal",
+  "Operationalization"
+],
+"elementTranslationRules": {
+  "ContextVariable": {
+    "param": "C",
+    "constraint": "(enum (Xs) UUID_C)",
+    "enumMapping": {
+      "var": "Xs",
+      "attribute":"PossibleValues"
+    }
+  },
+  "Goal": {
+    "param": "F",
+    "constraint": "(bool UUID_F)"
+  },
+  "Operationalization": {
+    "param": "F",
+    "constraint": "(bool UUID_F)"
+  }
+},
+```
 
