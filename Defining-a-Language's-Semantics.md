@@ -145,6 +145,14 @@ These expansions are treated in a bit more detail in the following subsection. H
 
 ### "relationReificationTypes", "relationReificationTranslationRules", "relationReificationTypeDependentExpansions", "relationReificationPropertySchema", and "relationReificationExpansions"
 
+Here we come to the more complex translations, specifically those that have represent reified relations. This has several meanings, and has been designed so that we can accomodate both of the potential cases. Concretely, by reified relation we mean elements that represent a many-to-many, many-to-one or one-to-many relationship between other elements. However, in the case of RECOCOS, some of these elements also have a truth value, as is the case of claims, which therefore require supporting associating a boolean variable to the element itself (contrast the **cardinality** elements where the element itself has no meaning beyond the relation it reifies with **Claims** that do have their own truth value). With this in mind, and recognizing that the representation of certain aspects of the model are made more complex due to the limitations of mxGraph, we need to introduce additional constructs to, for example, disambiguate the types.
+
+`relationReificationTypes` is, as before, a list representing the types that will be treated in this manner. Next, we come to the `relationReificationTranslationRules`, where we continue with the earlier pattern, and associate an object to each type we declared before. Here we have a parameter list (`param`) and a mapping for these parameters (`paramMapping`) that behave in precisely the same as in the case hierarchical types, with the difference being that we now make one mapping for incoming edges and one for outgoing, and not just one. Either of these can be a single edge, where we'd mark the mapping with `"unique": true`. Finally, another special characteristic of the constraints we can employ here, is the fact that we can have additional parameters that benefit from a _lookup_ within the element's attributes, as is the case of the **Cardinality** elements in RECOCOS.
+
+To obtain, for example, the ``min`` value for the **Cardinality** elements, we define first in `"relationReificationTypeDependentExpansions"` the types that will have these additional _expansions_ and then we provide a **lookup schema** in `"relationReificationPropertySchema"`, which basically explains where to look in the element's properties for the value to replace the placeholder with. This unfortunately means, that **for now, at least**, a  minimal understanding of how the properties will be indexed by VariaMos is necessary. In addition, we define the more general expansions related to the nodes our element is connected with. In this case we declare that we will have the **len** and **sum** expansions mentioned in the subsection above.
+
+**Missing ::/2 and forall**
+
 ```json
 "relationReificationTypes": [
   "Cardinality",
@@ -242,5 +250,24 @@ These expansions are treated in a bit more detail in the following subsection. H
     "sum",
     "len"
   ]
+},
+```
+
+### "relationTypes" and "relationTranslationRules"
+
+These rules are designed specifically to provide translations for edges between nodes in the model. We suppose the edges themselves have no variable associated to them and instead, we obtain two bindings. The first is that of the **source** of the edge and the second is always bound to the **target** of the edge. We can then use these edges' _IDs_ in the ``constraint``.
+
+```json
+"relationTypes": [
+  "SubGoal"
+],
+"relationTranslationRules": {
+  "SubGoal": {
+    "params": [
+      "F1",
+      "F2"
+    ],
+    "constraint": "(= UUID_F1 UUID_F2)"
+  }
 },
 ```
