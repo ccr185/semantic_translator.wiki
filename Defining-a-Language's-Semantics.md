@@ -152,6 +152,14 @@ Here we come to the more complex translations, specifically those that have repr
 To obtain, for example, the ``min`` value for the **Cardinality** elements, we define first in `"relationReificationTypeDependentExpansions"` the types that will have these additional _expansions_ and then we provide a **lookup schema** in `"relationReificationPropertySchema"`, which basically explains where to look in the element's properties for the value to replace the placeholder with. This unfortunately means, that **for now, at least**, a  minimal understanding of how the properties will be indexed by VariaMos is necessary. In addition, we define the more general expansions related to the nodes our element is connected with. In this case we declare that we will have the **len** and **sum** expansions mentioned in the subsection above.
 
 **Missing ::/2 and forall**
+It is worth noting that there are additional constructs that can be accessed within the `constraint` so that one can truly make use of every element of the model. The first of these is the `edge(_)` function, which allows one to refer specifically to the edge connecting to a particular element from the element we're translating. Let's examine in detail the case of the **Claims**. We have a constraint that reads: 
+
+```lisp
+(and (bool C) (iff (= C 1) (forall (x:Xs) (if (= x 1) (=< F edge(x)::Value) ) ) ) )
+```
+If we analyze this formula in detail, we can observe that we reference the edge of an `x` placeholder (whose nature will be detailed below). This `x` refers to another node in our model and, therefore, by invoking `edge(x)` in our template, we are referencing the edge (incoming or outgoing) to this node. Now, in this case in particular, we are interested in the value of the `Value` attribute set on this edge. We therefore introduce our second operator, the double colon `::` operator, whose purpose is precisely that of giving access to a node's attributes to generate a constraint. In this way, when we use the expression `edge(x)::Value` we will see the entire expression be replaced with whatever value we have set for the attribute in question. We must therefore be vigilant to only use attribute whose presence we are certain of.
+
+In addition, in this formula, we also observe the expression `forall (x:Xs)`. This expression is rather important, as it allows us to be able to refer to the specific elements of a given set of nodes without simply using expression expansions like `sum` or `len`. Specifically, what it allows us to do is construct the conjunction of the inner expression of the quantifier by instantiating the variable to each value in the set. In this case, since we quantify over `Xs` which represent the set of incoming edges, we will see each edge's ID replace `x` in the set of conjuncts. Moreover, tying this to the `edge` and `::` operators, we can make use of all the information of adjacent nodes in the graph.
 
 ```json
 "relationReificationTypes": [
