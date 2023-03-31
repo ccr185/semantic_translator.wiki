@@ -115,7 +115,7 @@ Finally, with these mappings, a `constraint` can be written. This constraint can
 * `sum(<Var>)` will transform the list that corresponds to `Var` into an actual sum, and thus this will create a sum constraint over the IDs contained in the list.
 * `len(<Var>)` will replace itself with the number of elements in the list.
 
-Here we create a `constraint` that says as you go up the hierarchy, a nodes value is the average of those underneath, or its own value if it's a leaf in the hierarchy.
+These expansions are treated in a bit more detail in the following subsection. Here we create a `constraint` that says as you go up the hierarchy, a nodes value is the average of those underneath, or its own value if it's a leaf in the hierarchy.
 
 ```json
 "hierarchyTypes": [
