@@ -115,7 +115,7 @@ Finally, with these mappings, a `constraint` can be written. This constraint can
 * `sum(<Var>)` will transform the list that corresponds to `Var` into an actual sum, and thus this will create a sum constraint over the IDs contained in the list.
 * `len(<Var>)` will replace itself with the number of elements in the list.
 
-Here we create a constraint that says as you go up the hierarchy, a nodes value is the average of those underneath, or its own value if it's a leaf in the hierarchy.
+Here we create a `constraint` that says as you go up the hierarchy, a nodes value is the average of those underneath, or its own value if it's a leaf in the hierarchy.
 
 ```json
 "hierarchyTypes": [
@@ -140,5 +140,107 @@ Here we create a constraint that says as you go up the hierarchy, a nodes value 
       "constraint": "(int (0 4) UUID_F)"
     }
   }
+},
+```
+
+### "relationReificationTypes", "relationReificationTranslationRules", "relationReificationTypeDependentExpansions", "relationReificationPropertySchema", and "relationReificationExpansions"
+
+```json
+"relationReificationTypes": [
+  "Cardinality",
+  "Claim",
+  "SoftInfluence"
+],
+"relationReificationTranslationRules": {
+  "Cardinality": {
+    "param": [
+      "F",
+      "Xs",
+      "min",
+      "max"
+    ],
+    "paramMapping": {
+      "inboundEdges": {
+        "unique": false,
+        "var": "Xs"
+      },
+      "outboundEdges": {
+        "unique": true,
+        "var": "F"
+      }
+    },
+    "constraint": {
+      "Cardinality": "(and (=< (F * min) (sum(Xs))) (=< (sum(Xs)) (F * max)) )"
+    }
+  },
+  "Claim": {
+    "param": [
+      "C",
+      "F",
+      "Xs"
+    ],
+    "paramMapping": {
+      "node": "C",
+      "inboundEdges": {
+        "unique": false,
+        "var": "Xs"
+      },
+      "outboundEdges": {
+        "unique": true,
+        "var": "F"
+      }
+    },
+    "constraint": {
+      "Claim": "(and (bool C) (iff (= C 1) (forall (x:Xs) (if (= x 1) (=< F edge(x)::Value) ) ) ) )"
+    }
+  },
+  "SoftInfluence": {
+    "param": [
+      "S",
+      "F",
+      "Xs"
+    ],
+    "paramMapping": {
+      "node": "S",
+      "inboundEdges": {
+        "unique": true,
+        "var": "F"
+      },
+      "outboundEdges": {
+        "unique": false,
+        "var": "Xs"
+      }
+    },
+    "constraint": {
+      "SoftInfluence": "(and (bool S) (iff (= S 1) (if (= F edge(F)::Value) (forall (x:Xs) (= x edge(x)::SatisfactionLevel) ) ) ) )"
+    }
+  }
+},
+"relationReificationTypeDependentExpansions": {
+  "Cardinality": {
+    "Cardinality": [
+      "max",
+      "min"
+    ]
+  }
+},
+"relationReificationPropertySchema": {
+  "min": {
+    "index": 0,
+    "key": "value"
+  },
+  "max": {
+    "index": 1,
+    "key": "value"
+  }
+},
+"relationReificationExpansions": {
+  "params": [
+    "Xs"
+  ],
+  "functions": [
+    "sum",
+    "len"
+  ]
 },
 ```
