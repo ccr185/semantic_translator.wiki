@@ -103,3 +103,42 @@ The `attributeTranslationRules` attribute defines, just like the `elementTransla
   }
 },
 ```
+
+### "hierarchyTypes" and "hierarchyTranslationRules"
+
+Next we have another type of translation that we may need to construct for certain languages, which is, in particular, necessary for our case: hierarchies. In this case, we envisage elements whose translation may vary depending on whether or not they are at the root or at the leaves of a hierarchical (tree-like) structure. For the RECOCOS model this is the case for the **SoftGoals**. We have a type definition as before through the ``hierarchyTypes`` attribute.
+
+Once we've defined these types, we define the translation rules depending on whether or not an element is a leaf in the hierarchy (**Note that there may be several of these hierarchies**). Simply put, the ``leafRule`` attribute contains a definitions that works exactly the same as it does in the ``elementTranslationRules``. For the ``nodeRule`` attribute, however, we must have an object that defines two parameters (placeholders for the constraint): the first, corresponding to the node's _ID_, and, another, that will use information from the nodes one level down (or up, depending on how the hierarchy is constructed). An additional attribute named `paramMapping` defines how the information for both the node's _ID_ and those of the other nodes in the hierarchy are related to the placeholders. Inside this `paramMapping` attribute, `node` corresponds to the placeholder for the node's own _ID_ and `var` is for the **list** of the other nodes, with `incoming` determining whether the hierarchy is looked for in the incoming or outgoing edges (since the node can also connect with other nodes of different types).
+
+Finally, with these mappings, a `constraint` can be written. This constraint can also use a series of **expansions** that have been defined and that operate on the lists of other nodes. For now we have defined:
+
+* `sum(<Var>)` will transform the list that corresponds to `Var` into an actual sum, and thus this will create a sum constraint over the IDs contained in the list.
+* `len(<Var>)` will replace itself with the number of elements in the list.
+
+Here we create a constraint that says as you go up the hierarchy, a nodes value is the average of those underneath, or its own value if it's a leaf in the hierarchy.
+
+```json
+"hierarchyTypes": [
+  "SoftGoal"
+],
+"hierarchyTranslationRules": {
+  "SoftGoal": {
+    "nodeRule": {
+      "param": [
+        "F",
+        "Xs"
+      ],
+      "paramMapping": {
+        "incoming": true,
+        "var": "Xs",
+        "node":"F"
+      },
+      "constraint": "(and (int (0 4) UUID_F) (= UUID_F ( ( sum(Xs) )/len(Xs) ) ) )"
+    },
+    "leafRule": {
+      "param": "F",
+      "constraint": "(int (0 4) UUID_F)"
+    }
+  }
+},
+```
