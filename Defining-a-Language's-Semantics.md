@@ -263,7 +263,7 @@ In addition, in this formula, we also observe the expression `forall (x:Xs)`. Th
 
 ### "relationTypes" and "relationTranslationRules"
 
-These rules are designed specifically to provide translations for edges between nodes in the model. We suppose the edges themselves have no variable associated to them and instead, we obtain two bindings. The first is that of the **source** of the edge and the second is always bound to the **target** of the edge. We can then use these edges' _IDs_ in the ``constraint``.
+These rules are designed specifically to provide translations for edges between nodes in the model. We suppose the edges themselves have no variable associated to them and instead, we obtain two bindings. The first is that of the **source** of the edge and the second is always bound to the **target** of the edge. We can then use these nodes' _IDs_ in the ``constraint``.
 
 ```json
 "relationTypes": [
@@ -278,4 +278,28 @@ These rules are designed specifically to provide translations for edges between 
     "constraint": "(= UUID_F1 UUID_F2)"
   }
 },
+```
+
+### "ignoredRelationTypes" and "symbolMap"
+
+For the sake of completeness, we must declare all model elements that **do not** have a specific translation and that is safe to ignore. We do this by referencing their types in "ignoredRelationTypes".
+
+In addition, before the translation is complete, it is possible that in our model we use symbols that do not translate well into the solvers and must therefore be replaced. In particular, for RECOCOS, we use "--", "-", "=", "+", and "++" to symbolize the scale 0-4. Since we cannot directly send these elements to the solver, it is necessary to transform them into their numeric counterparts. To do this, the translator makes an additional pass at the end of translation where it uses the `symbolMap` object to determine the replacements for all the symbols that are mentioned there.
+
+```json
+"ignoredRelationTypes": [
+  "SoftGoal_SoftGoal",
+  "Claim_SoftGoal",
+  "Cardinality_Goal",
+  "SoftInfluence_SoftGoal",
+  "ContextVariable_SoftInfluence",
+  "Operationalization_Claim_Goal"
+],
+"symbolMap":{
+  "++":"4",
+  "+": "3",
+  "=": "2",
+  "-": "1",
+  "--": "0"
+}
 ```
