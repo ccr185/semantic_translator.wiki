@@ -53,5 +53,5 @@ The attributes in this object are:
 
 A set of complete query examples are available under the json folder all beginning with query_.
 
-An additional operation that can be called which is primarily useful for debugging the semantics while one develops the model is `"operation":"get_model"``` which will return the actual model in CLIF notation, so that one can determine whether one's semantics are correctly protrayed.
+An additional operation that can be called which is primarily useful for debugging the semantics while one develops the model is `"operation":"get_model"` which will return the actual model in CLIF notation, so that one can determine whether one's semantics are correctly protrayed.
 
