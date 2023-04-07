@@ -1,1 +1,1 @@
-Placeholder
+Having provided semantics for our languages, we can now write the actual queries that will make use of the underlying solvers. Fundamentally, there isn't too much complexity in defining the queries themselves. They primarily deal with 
