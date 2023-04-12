@@ -186,7 +186,7 @@ In addition, in this formula, we also observe the expression `forall (x:Xs)`. Th
       }
     },
     "constraint": {
-      "Cardinality": "(and (=< (F * min) (sum(Xs))) (=< (sum(Xs)) (F * max)) )"
+      "Cardinality": "(and (=< (F * min) (sum(Xs))) (= (sum(Xs)) (F * max)) )"
     }
   },
   "Claim": {
